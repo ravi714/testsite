@@ -2,8 +2,15 @@ from fastapi import APIRouter, HTTPException, status
 import logging
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from ..models.stats import CompanyStats, StatsResponse
 from datetime import datetime
+import sys
+from pathlib import Path
+
+# Add the backend directory to Python path
+backend_dir = Path(__file__).parent.parent
+sys.path.insert(0, str(backend_dir))
+
+from models.stats import CompanyStats, StatsResponse
 
 # Setup logging
 logger = logging.getLogger(__name__)
