@@ -77,6 +77,7 @@ const Navbar = () => {
                   : "text-white hover:text-pink-300"
               }`}
               whileTap={{ scale: 0.95 }}
+              aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </motion.button>
