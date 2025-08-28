@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { useToast } from "../hooks/use-toast";
+import { contactApi } from "../services/api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
