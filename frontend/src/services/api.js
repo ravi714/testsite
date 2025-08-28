@@ -1,7 +1,17 @@
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API_BASE_URL = `${BACKEND_URL}/api`;
+
+// Development fallback - use localhost if production URL is not reachable
+const getApiBaseUrl = () => {
+  // In development, if we're running on localhost:3000, use localhost:8001 for API
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return 'http://localhost:8001/api';
+  }
+  return `${BACKEND_URL}/api`;
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 // Create axios instance with default config
 const api = axios.create({
