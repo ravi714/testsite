@@ -4,12 +4,37 @@ import { CheckCircle, Users, Award, Target } from "lucide-react";
 import { statsApi } from "../services/api";
 
 const About = () => {
-  const stats = [
+  const [stats, setStats] = useState([
     { icon: Users, number: "150+", label: "Happy Clients" },
     { icon: Award, number: "200+", label: "Projects Completed" },
     { icon: Target, number: "98%", label: "Success Rate" },
     { icon: CheckCircle, number: "5+", label: "Years Experience" }
-  ];
+  ]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await statsApi.getStats();
+        if (response.success && response.data) {
+          const apiStats = response.data;
+          setStats([
+            { icon: Users, number: `${apiStats.clients}+`, label: "Happy Clients" },
+            { icon: Award, number: `${apiStats.projects}+`, label: "Projects Completed" },
+            { icon: Target, number: `${apiStats.success_rate}%`, label: "Success Rate" },
+            { icon: CheckCircle, number: `${apiStats.experience}+`, label: "Years Experience" }
+          ]);
+        }
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+        // Keep default stats if API fails
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
 
   const achievements = [
     "Award-winning design team with international recognition",
