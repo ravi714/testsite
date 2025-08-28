@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle, Users, Award, Target } from "lucide-react";
+import { statsApi } from "../services/api";
 
 const About = () => {
   const stats = [
