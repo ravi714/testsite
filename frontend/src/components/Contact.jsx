@@ -29,15 +29,37 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Mock submission - replace with actual API call later
-    setTimeout(() => {
+    try {
+      // Validate form data
+      if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+        throw new Error("Please fill in all fields");
+      }
+
+      // Submit to API
+      const response = await contactApi.submitForm(formData);
+      
+      if (response.success) {
+        toast({
+          title: "Message Sent!",
+          description: response.message || "We'll get back to you within 24 hours.",
+        });
+        
+        // Reset form
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        throw new Error(response.message || "Failed to send message");
+      }
+    } catch (error) {
+      console.error("Contact form submission error:", error);
+      
       toast({
-        title: "Message Sent!",
-        description: "We'll get back to you within 24 hours.",
+        title: "Error",
+        description: error.message || "Failed to send message. Please try again.",
+        variant: "destructive",
       });
-      setFormData({ name: "", email: "", message: "" });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   const contactInfo = [
